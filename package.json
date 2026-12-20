@@ -1,0 +1,44 @@
+{
+  "name": "commerce-admin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --watch server/main.ts --dev",
+    "build": "vite build",
+    "start": "node server/main.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome lint src shared server tests scripts vite.config.ts playwright.config.ts pages.config.ts live.config.ts",
+    "unit": "node --test tests/*.test.ts",
+    "test": "playwright test",
+    "bench": "node scripts/bench.ts",
+    "verify": "pnpm lint && pnpm typecheck && pnpm unit && pnpm build && pnpm test",
+    "build:pages": "vite build --mode pages",
+    "test:pages": "playwright test --config pages.config.ts",
+    "test:live": "playwright test --config live.config.ts"
+  },
+  "dependencies": {
+    "@forma-ui/react": "file:./vendor/forma-ui-react-0.1.0.tgz",
+    "lucide-react": "0.577.0",
+    "pretendard": "1.3.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sql.js": "1.17.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/sql.js": "1.16.1",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "~5.9.3",
+    "vite": "8.4.4"
+  }
+}
